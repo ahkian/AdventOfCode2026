@@ -16,23 +16,31 @@ let distanceTraveled = 0
 const nextNode = (currentLetter, nextLetter) => {
     const currIdx = order[currentLetter]
     const nextIdx = order[nextLetter]
-    const rightDist = nextIdx > currIdx ? nextIdx - currIdx : (6 - currIdx) + nextIdx 
-    const leftDist = nextIdx < currIdx ? currIdx - nextIdx : currIdx + (6 - nextIdx)
-    return rightDist > leftDist ? leftDist : rightDist
+    const rightDist = (nextIdx - currIdx + 6) % 6
+    return rightDist
 }
 
 //function passes currentLetter and nextLetter to nextNode() then uses output to calculate distance and add it to distanceTraveled
 const distance = (currentLetter, nextLetter) => {
     if(currentLetter == nextLetter){
         distanceTraveled += 6
-        return null
+        return 6
     }
-    nextNode(currentLetter, nextLetter)
+    const distanceToAdd = nextNode(currentLetter, nextLetter)
+    distanceTraveled += distanceToAdd
+    return distanceToAdd
 }
 
+
+//iterator
 const main = (startLetter="r") => {
-    for(let i = 0; i < input.length; i++){
+    let currentLetter = startLetter
 
-        pos = i
+    for(const nextLetter of input) {
+        distance(currentLetter, nextLetter)
+        currentLetter = nextLetter
     }
+    return distanceTraveled
 }
+
+console.log(main())

@@ -43,4 +43,18 @@ const main = (startLetter="r") => {
     return distanceTraveled
 }
 
-console.log(main())
+console.log("main: ", main())
+
+const inputCount = {
+
+}
+
+const reorderInput = () => {
+    for(const letter of input){
+        inputCount[letter] = (inputCount[letter] ?? 0) + 1
+    } 
+    let holderString = ""
+    if(inputCount["r"]){
+        holderString.concat("r".repeat(inputCount["r"]))
+    }
+}

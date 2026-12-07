@@ -43,7 +43,7 @@ const main = (startLetter="r") => {
     return distanceTraveled
 }
 
-console.log("main: ", main())
+console.log("pt1: ", main())
 
 const inputCount = {
 
@@ -53,8 +53,22 @@ const reorderInput = () => {
     for(const letter of input){
         inputCount[letter] = (inputCount[letter] ?? 0) + 1
     } 
-    let holderString = ""
-    if(inputCount["r"]){
-        holderString.concat("r".repeat(inputCount["r"]))
+    const bestOrder = ["r", "v", "b", "g", "y", "o"]
+    const route = bestOrder.flatMap(
+        color => Array(inputCount[color] ?? 0).fill(color)
+    )
+
+    let sum = 0
+    let previous = "r" // hidden starting node
+    for (const color of route) {
+        // forward distance around the cycle; same color counts as 6, not 0
+        sum += (order[color] - order[previous] + 6) % 6 || 6
+        previous = color
     }
+
+    return { route, sum }
 }
+
+const { route, sum } = reorderInput()
+console.log(route.join(""))
+console.log(sum)
